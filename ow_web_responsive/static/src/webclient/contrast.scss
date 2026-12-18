@@ -1,0 +1,36 @@
+// Text contrast (WCAG 1.4.3) for components with hard-coded colors.
+
+// Discuss counters: white on Odoo's green. Muted counters keep their gray.
+.o-discuss-badge:not(.o-muted),
+.o-discuss-badge .o-innerBadge:not(.o-muted) {
+    --o-discuss-badge-bg: #{$ow-counter-bg};
+}
+
+// `.text-light` on a colored badge: Odoo's light gray fails on red (4.3:1),
+// and in dark mode $light is a dark surface. Use the readable text color.
+@each $-name in (primary, secondary, success, info, warning, danger, dark) {
+    .bg-#{$-name}.text-light {
+        color: color-contrast(map-get($theme-colors, $-name)) !important;
+    }
+}
+
+// Labels Odoo dims with .opacity-50, below 4.5:1: "or" between search facet
+// values, folded kanban column titles and Discuss date separators.
+.o_searchview_facet .o_facet_values_sep,
+.o_kanban_group.o_column_folded .o_column_title {
+    opacity: .75 !important;
+}
+.o-mail-DateSection .text-muted {
+    opacity: 1 !important;
+}
+
+// Muted text dimmed a second time (e.g. the counters' labels in Recruitment).
+.text-muted.opacity-75 {
+    opacity: 1 !important;
+}
+
+// Time Off cards have a colored background per leave type; the warning color
+// on top of it drops to 2.5:1. The text itself says "Validity".
+.o_timeoff_card .o_timeoff_validity.text-warning {
+    color: inherit !important;
+}

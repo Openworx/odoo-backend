@@ -1,0 +1,38 @@
+// Dark mode only. Bootstrap derives its "subtle" colors (.bg-*-subtle,
+// .text-*-emphasis, .border-*-subtle) by tinting towards white, which gives
+// light patches with unreadable text on a dark page. Mix them with the dark
+// surface instead. Loaded right after web's bootstrap_overridden.scss.
+
+$_ow-surface: $o-white; // $o-white is the dark surface in the dark palette
+
+$primary-bg-subtle: mix($primary, $_ow-surface, 30%) !default;
+$primary-border-subtle: mix($primary, $_ow-surface, 55%) !default;
+$primary-text-emphasis: tint-color($primary, 40%) !default;
+
+$secondary-bg-subtle: mix($secondary, $_ow-surface, 30%) !default;
+$secondary-border-subtle: mix($secondary, $_ow-surface, 55%) !default;
+$secondary-text-emphasis: $o-gray-800 !default;
+
+$success-bg-subtle: mix($success, $_ow-surface, 30%) !default;
+$success-border-subtle: mix($success, $_ow-surface, 55%) !default;
+$success-text-emphasis: tint-color($success, 40%) !default;
+
+$info-bg-subtle: mix($info, $_ow-surface, 30%) !default;
+$info-border-subtle: mix($info, $_ow-surface, 55%) !default;
+$info-text-emphasis: tint-color($info, 40%) !default;
+
+$warning-bg-subtle: mix($warning, $_ow-surface, 30%) !default;
+$warning-border-subtle: mix($warning, $_ow-surface, 55%) !default;
+$warning-text-emphasis: tint-color($warning, 40%) !default;
+
+$danger-bg-subtle: mix($danger, $_ow-surface, 30%) !default;
+$danger-border-subtle: mix($danger, $_ow-surface, 55%) !default;
+$danger-text-emphasis: tint-color($danger, 40%) !default;
+
+$light-bg-subtle: $o-gray-100 !default;
+$light-border-subtle: $o-gray-300 !default;
+$light-text-emphasis: $o-gray-800 !default;
+
+$dark-bg-subtle: $o-gray-300 !default;
+$dark-border-subtle: $o-gray-400 !default;
+$dark-text-emphasis: $o-gray-900 !default;

@@ -1,0 +1,226 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ow_web_responsive
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: none\n"
+"Language: sl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3;\n"
+
+#. module: ow_web_responsive
+#: model:ir.module.module,description:base.module_ow_web_responsive
+msgid ""
+"# OW Web Responsive (Odoo 20)\n"
+"\n"
+"A backend theme written from scratch on top of Odoo Community's `web` module.\n"
+"\n"
+"## Features\n"
+"- **App launcher**: a full-screen home screen with app tiles, a greeting and\n"
+"  search across apps and menus. Keyboard: arrow keys, Enter, Esc, `Alt+H`.\n"
+"  Opens at `/odoo` (no action in the URL) and from the navbar button.\n"
+"  On mobile, \"All Apps\" in the sidebar opens it too.\n"
+"- **Light/dark switch**: a sun/moon button in the navbar flips between light\n"
+"  and dark in one click.\n"
+"- **Dark mode**: user menu → *Appearance* offers *Follow system*, *Light*\n"
+"  and *Dark*. The choice is stored per user (`res.users.settings`);\n"
+"  \"Follow system\" reads the OS setting from the browser.\n"
+"- **Branding**: change the colors in `static/src/scss/primary_variables.scss`\n"
+"  (light) and `static/src/scss/dark_variables.scss` (dark).\n"
+"\n"
+"## Install\n"
+"Copy `ow_web_responsive` into your addons path, update the apps list and install\n"
+"\"OW Web Responsive\". It depends only on `web`.\n"
+"\n"
+"## Accessibility\n"
+"\n"
+"Built for WCAG 2.2 AA in the backend, light and dark:\n"
+"\n"
+"- Text at 4.5:1 or more and control borders at 3:1 or more. This covers links,\n"
+"  muted text, placeholders, `text-success/info/warning/danger`, text on\n"
+"  colored badges and buttons, unread counters and checkbox borders, including\n"
+"  a few spots where Odoo itself falls short.\n"
+"- The app launcher is a modal dialog with a combobox and listbox. Arrow keys\n"
+"  move through the apps, screen readers announce the highlighted app and the\n"
+"  number of results, and focus returns to the navbar button on close.\n"
+"- Visible focus indicators, targets of at least 24×24 px, and less animation\n"
+"  when the system asks for it.\n"
+"\n"
+"Odoo core still dims some text with `opacity-25`/`opacity-50`, for example zero\n"
+"values in Fleet and days of other months in the Time Off calendar. The website\n"
+"frontend is out of scope.\n"
+"\n"
+"## Translations\n"
+"\n"
+"`i18n/` holds the template (`ow_web_responsive.pot`) and complete translations\n"
+"for Arabic, Catalan, Chinese (Simplified), Croatian, Danish, Dutch, French,\n"
+"German, Italian, Polish, Portuguese, Brazilian Portuguese, Russian, Slovenian,\n"
+"Spanish, Turkish and Ukrainian. Regional variants (e.g. `fr_BE`, `nl_BE`) fall\n"
+"back to these. Regenerate the template after changing a translatable string:\n"
+"\n"
+"```\n"
+"odoo i18n export -d <db> -o ow_web_responsive.pot ow_web_responsive\n"
+"```\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"odoo -d <db> -u ow_web_responsive --test-tags /ow_web_responsive --stop-after-init\n"
+"```\n"
+"\n"
+"The tour test needs Chrome or Chromium and the `websocket-client` Python\n"
+"package on the server.\n"
+"\n"
+"## Uninstall\n"
+"\n"
+"Uninstall from Apps as usual. Odoo's own `color_scheme` browser cookie is only\n"
+"set for dark pages and only for the browser session, so a user who used dark\n"
+"mode may see dark graph labels on a light page until the browser restarts.\n"
+"\n"
+"## License\n"
+"LGPL-3. Update `author` in `__manifest__.py` and the copyright lines.\n"
+msgstr ""
+
+#. module: ow_web_responsive
+#: model:ir.module.module,summary:base.module_ow_web_responsive
+msgid "App launcher and dark mode for the Odoo Community backend"
+msgstr "Zaganjalnik aplikacij in temni način za zaledje Odoo Community"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_menu.js:0
+msgid "Appearance"
+msgstr "Videz"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+#: code:addons/ow_web_responsive/static/src/navbar/navbar.xml:0
+msgid "Apps"
+msgstr "Aplikacije"
+
+#. module: ow_web_responsive
+#: model:ir.model.fields,field_description:ow_web_responsive.field_res_users_settings__backend_color_scheme
+msgid "Backend Color Scheme"
+msgstr "Barvna shema zaledja"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+msgid "Close"
+msgstr "Zapri"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_service.js:0
+#: model:ir.model.fields.selection,name:ow_web_responsive.selection__res_users_settings__backend_color_scheme__dark
+msgid "Dark"
+msgstr "Temno"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_toggle.xml:0
+msgid "Dark mode"
+msgstr "Temni način"
+
+#. module: ow_web_responsive
+#: model:ir.model.fields,field_description:ow_web_responsive.field_ir_http__display_name
+#: model:ir.model.fields,field_description:ow_web_responsive.field_res_users_settings__display_name
+msgid "Display Name"
+msgstr "Prikazani naziv"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_service.js:0
+#: model:ir.model.fields.selection,name:ow_web_responsive.selection__res_users_settings__backend_color_scheme__system
+msgid "Follow system"
+msgstr "Sledi sistemu"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Good afternoon, %s"
+msgstr "Dober dan, %s"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Good evening, %s"
+msgstr "Dober večer, %s"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Good morning, %s"
+msgstr "Dobro jutro, %s"
+
+#. module: ow_web_responsive
+#: model:ir.model,name:ow_web_responsive.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP usmerjanje"
+
+#. module: ow_web_responsive
+#: model:ir.model.fields,field_description:ow_web_responsive.field_ir_http__id
+#: model:ir.model.fields,field_description:ow_web_responsive.field_res_users_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_service.js:0
+#: model:ir.model.fields.selection,name:ow_web_responsive.selection__res_users_settings__backend_color_scheme__light
+msgid "Light"
+msgstr "Svetlo"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+msgid "No apps or menus match your search."
+msgstr "Nobena aplikacija ali meni ne ustreza iskanju."
+
+#. module: ow_web_responsive
+#: model:ir.module.module,shortdesc:base.module_ow_web_responsive
+msgid "OW Web Responsive"
+msgstr "OW Web Responsive"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Results: %s"
+msgstr "Rezultati: %s"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+msgid "Search apps and menus…"
+msgstr "Iskanje aplikacij in menijev…"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_toggle.js:0
+msgid "Switch to dark mode"
+msgstr "Preklopi na temni način"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_toggle.js:0
+msgid "Switch to light mode"
+msgstr "Preklopi na svetli način"
+
+#. module: ow_web_responsive
+#. odoo-python
+#: code:addons/ow_web_responsive/controllers/main.py:0
+msgid "Unknown color scheme: %s"
+msgstr "Neznana barvna shema: %s"
+
+#. module: ow_web_responsive
+#: model:ir.model,name:ow_web_responsive.model_res_users_settings
+msgid "User Settings"
+msgstr "Uporabniške nastavitve"

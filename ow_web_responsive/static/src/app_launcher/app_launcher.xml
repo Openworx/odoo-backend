@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ow_web_responsive.AppLauncher">
+        <div t-if="this.launcher.state.isOpen"
+             t-ref="this.rootRef"
+             class="o_ow_launcher position-fixed top-0 start-0 w-100 h-100 d-flex flex-column"
+             role="dialog" aria-modal="true" aria-label="Apps"
+             t-on-click="this.onBackdropClick"
+             t-on-touchstart="this.onTouchStart"
+             t-on-touchmove="this.onTouchMove"
+             t-on-touchend="this.onTouchEnd">
+            <div class="o_ow_launcher_inner mx-auto w-100 d-flex flex-column h-100" t-on-click="this.onBackdropClick">
+                <header class="o_ow_launcher_header d-flex align-items-center gap-3">
+                    <h1 class="o_ow_greeting mb-0 flex-grow-1 text-truncate" t-out="this.greeting"/>
+                    <button t-if="this.launcher.canClose" class="o_ow_launcher_close btn btn-link fs-3 p-1"
+                            title="Close" aria-label="Close" t-on-click="() => this.launcher.close()">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </header>
+
+                <div class="o_ow_search position-relative">
+                    <i class="oi position-absolute" data-icon="search"/>
+                    <input t-ref="this.searchRef" type="search" class="form-control form-control-lg"
+                           placeholder="Search apps and menus…" aria-label="Search apps and menus…"
+                           autocomplete="off" role="combobox" aria-autocomplete="list"
+                           aria-expanded="true" aria-controls="o_ow_launcher_items"
+                           t-att-aria-activedescendant="this.activeDescendant"
+                           t-att-value="this.state.query" t-on-input="this.onInput"/>
+                </div>
+
+                <div t-ref="this.gridRef" id="o_ow_launcher_items" role="listbox" aria-label="Apps"
+                     class="o_ow_launcher_body flex-grow-1 overflow-auto"
+                     t-att-class="this.isSearching ? 'o_ow_results' : 'o_ow_grid'">
+                    <t t-foreach="this.items" t-as="item" t-key="item.id">
+                        <a t-att-href="this.itemHref(item)" t-att-id="this.itemDomId(item)"
+                           role="option" tabindex="-1"
+                           t-att-aria-selected="this.isActiveIndex(item_index) ? 'true' : 'false'"
+                           class="o_ow_item text-reset text-decoration-none"
+                           t-att-class="{ 'o_ow_active': this.isActiveIndex(item_index) }"
+                           t-att-data-menu-xmlid="item.menu.xmlid"
+                           t-on-click.prevent="() => this.openItem(item)">
+                            <span class="o_ow_icon">
+                                <img t-if="item.app.webIconData" t-att-src="item.app.webIconData" alt=""/>
+                                <span t-else="" class="o_ow_icon_fallback" t-out="this.initials(item.app.name)"/>
+                            </span>
+                            <span class="o_ow_label" t-out="item.label"/>
+                        </a>
+                    </t>
+                    <p t-if="this.isSearching and !this.items.length" class="o_ow_empty text-center mt-5" aria-hidden="true">
+                        No apps or menus match your search.
+                    </p>
+                </div>
+                <div class="visually-hidden" role="status" aria-live="polite" t-out="this.statusText"/>
+            </div>
+        </div>
+    </t>
+
+</templates>

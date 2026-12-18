@@ -1,0 +1,19 @@
+// Dark mode only: components whose colors do not come from the palette.
+
+// FullCalendar shades non-working hours with a light overlay (set on :root),
+// which turns them grey on a dark page. Darken them instead.
+.o_calendar_renderer .o_calendar_widget {
+    --fc-non-business-color: #{rgba(#000000, .2)};
+}
+
+// Sales dashboard cards stay light in dark mode, but keep the page's light
+// text (1.3:1). Use dark text, and a darker shade for the figures (3.8:1).
+.o_dashboard_card {
+    --btn-color: #{$color-contrast-dark};
+    --btn-hover-color: #{$color-contrast-dark};
+    --btn-active-color: #{$color-contrast-dark};
+    @each $name, $color in (purple: $purple, orange: $orange, cyan: $cyan, red: $red) {
+        --DashboardCard__#{$name}-color: #{shade-color($color, 60%)};
+        --DashboardCard__#{$name}-color--active: #{shade-color($color, 70%)};
+    }
+}

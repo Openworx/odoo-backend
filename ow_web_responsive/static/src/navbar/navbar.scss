@@ -1,0 +1,28 @@
+.o_main_navbar {
+    .o_ow_launcher_toggle {
+        display: flex;
+        align-items: center;
+        padding: 0 $o-horizontal-padding * .75 0 $o-horizontal-padding;
+        color: $o-navbar-entry-color;
+        font-size: 1.15rem;
+        &:hover, &:focus-visible {
+            color: $o-navbar-entry-color--hover;
+            background-color: $o-navbar-entry-bg--hover !important;
+        }
+    }
+    // Visible keyboard focus on the dark navbar (WCAG 2.4.7, 1.4.11).
+    .o_ow_launcher_toggle, .o_ow_scheme_toggle button {
+        &:focus-visible {
+            outline: 2px solid $o-navbar-entry-color--hover;
+            outline-offset: -4px;
+        }
+    }
+    // Target of at least 24×24 px (WCAG 2.5.8); the icon alone is narrower.
+    .o_ow_scheme_toggle button {
+        min-width: 2rem;
+        justify-content: center;
+    }
+    .o_menu_brand {
+        font-weight: 600;
+    }
+}

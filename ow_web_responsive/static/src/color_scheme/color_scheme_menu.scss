@@ -1,0 +1,16 @@
+.o_ow_scheme_menu .btn:focus-visible {
+    outline: 2px solid $o-brand-primary;
+    outline-offset: 2px;
+}
+
+// In the mobile user menu (burger), line up with the other entries
+// and give each choice a 44px touch target.
+.o_user_menu_mobile .o_ow_scheme_menu {
+    padding: .5rem 0 !important;
+    font-size: $h4-font-size;
+
+    .btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
