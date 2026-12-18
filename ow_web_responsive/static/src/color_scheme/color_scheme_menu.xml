@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ow_web_responsive.ColorSchemeMenuItem">
+        <div class="o_ow_scheme_menu d-flex align-items-center justify-content-between gap-3 px-3 py-2">
+            <span t-esc="title"/>
+            <div class="btn-group btn-group-sm" role="radiogroup" t-att-aria-label="title">
+                <t t-foreach="options" t-as="option" t-key="option.value">
+                    <button type="button" role="radio"
+                            class="btn"
+                            t-att-class="option.value === scheme.preference ? 'btn-primary' : 'btn-outline-secondary'"
+                            t-att-aria-checked="option.value === scheme.preference ? 'true' : 'false'"
+                            t-att-title="option.label"
+                            t-att-aria-label="option.label"
+                            t-on-click.stop="() => this.select(option.value)">
+                        <i t-attf-class="fa {{ option.icon }}"/>
+                    </button>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

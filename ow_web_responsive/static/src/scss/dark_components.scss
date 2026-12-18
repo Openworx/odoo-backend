@@ -1,0 +1,7 @@
+// Dark mode only: components whose colors do not come from the palette.
+
+// FullCalendar shades non-working hours with a light overlay (set on :root),
+// which turns them grey on a dark page. Darken them instead.
+.o_calendar_renderer .o_calendar_widget {
+    --fc-non-business-color: #{rgba(#000000, .2)};
+}

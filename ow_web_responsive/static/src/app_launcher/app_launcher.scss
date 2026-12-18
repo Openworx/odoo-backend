@@ -1,0 +1,153 @@
+.o_ow_launcher {
+    z-index: $zindex-modal - 1;
+    background: $ow-launcher-bg;
+    color: $ow-launcher-text;
+    animation: o_ow_fade_in .14s ease-out;
+
+    // Focus indicators at 3:1 or more against their surroundings (WCAG 1.4.11).
+    --ow-focus-ring: 0 0 0 2px #{$o-brand-primary};
+
+    .o_ow_launcher_inner {
+        max-width: 1040px;
+        padding: 2rem 1.5rem 1.5rem;
+    }
+
+    .o_ow_greeting {
+        font-size: 1.75rem;
+        font-weight: 600;
+        letter-spacing: -.01em;
+    }
+
+    .o_ow_launcher_close {
+        color: inherit;
+        opacity: .7;
+        &:hover, &:focus-visible { opacity: 1; }
+        &:focus-visible { box-shadow: var(--ow-focus-ring); }
+    }
+
+    .o_ow_search {
+        margin: 1.25rem 0 1.5rem;
+        > .oi-search {
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: .5;
+            pointer-events: none;
+        }
+        input {
+            padding-left: 2.75rem;
+            border-radius: 999px;
+            border: 0;
+            background-color: $ow-launcher-tile-bg-hover;
+            color: inherit;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+            // Placeholder at 4.5:1 on the search field (WCAG AA).
+            &::placeholder { color: inherit; opacity: .72; }
+            &:focus { box-shadow: var(--ow-focus-ring); }
+        }
+    }
+
+    .o_ow_icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border-radius: 24%;
+        background: $ow-launcher-icon-bg;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+        img, .o_ow_icon_fallback {
+            width: 100%;
+            height: 100%;
+            border-radius: 18%;
+        }
+        .o_ow_icon_fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: $o-brand-primary;
+            color: #fff;
+            font-weight: 700;
+        }
+    }
+
+    // Home grid: large tiles
+    .o_ow_grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 1rem;
+        align-content: start;
+
+        .o_ow_item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .6rem;
+            padding: 1rem .5rem;
+            border-radius: 1rem;
+            transition: background-color .12s, transform .12s;
+            &.o_ow_active {
+                background: $ow-launcher-tile-bg-hover;
+                box-shadow: var(--ow-focus-ring);
+                transform: translateY(-2px);
+            }
+            @media (hover: hover) {
+                &:hover { background: $ow-launcher-tile-bg-hover; }
+            }
+        }
+        .o_ow_icon { width: 84px; height: 84px; padding: 14px; font-size: 1.4rem; }
+        .o_ow_label {
+            text-align: center;
+            font-size: .95rem;
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    // Search results: compact list
+    .o_ow_results {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+
+        .o_ow_item {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .5rem .75rem;
+            border-radius: .6rem;
+            &.o_ow_active {
+                background: $ow-launcher-tile-bg-hover;
+                box-shadow: var(--ow-focus-ring);
+            }
+            @media (hover: hover) {
+                &:hover { background: $ow-launcher-tile-bg-hover; }
+            }
+        }
+        .o_ow_icon { width: 36px; height: 36px; padding: 5px; font-size: .8rem; }
+        .o_ow_label { font-size: 1rem; }
+    }
+
+    .o_ow_empty { opacity: .8; }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        .o_ow_item { transition: none; transform: none !important; }
+    }
+
+    @include media-breakpoint-down(md) {
+        .o_ow_launcher_inner { padding: 1.25rem 1rem 1rem; }
+        .o_ow_greeting { font-size: 1.3rem; }
+        .o_ow_search { margin: 1rem 0 1.25rem; }
+        .o_ow_grid {
+            grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+            gap: .5rem;
+            .o_ow_icon { width: 68px; height: 68px; padding: 11px; }
+            .o_ow_label { font-size: .85rem; }
+        }
+    }
+}
+
+@keyframes o_ow_fade_in {
+    from { opacity: 0; transform: scale(1.01); }
+    to { opacity: 1; transform: none; }
+}

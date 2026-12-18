@@ -1,0 +1,69 @@
+// Dark palette. Only part of the dark bundle (web.assets_web_dark); placed
+// before primary_variables.scss so these `!default`s take precedence.
+
+$ow-brand-ink: #11151c !default;
+$ow-brand-main: #4fa3d1 !default;
+
+$o-webclient-color-scheme: dark !default;
+
+// Odoo/Bootstrap derive most surfaces from white/black and the gray ramp.
+// Flipping the ramp turns the whole UI dark without per-view overrides.
+$o-white: #1f242d !default;
+$o-black: #f1f3f6 !default;
+
+$o-gray-100: #262c36 !default;
+$o-gray-200: #2e3540 !default;
+$o-gray-300: #3a424e !default;
+$o-gray-400: #4b5462 !default;
+$o-gray-500: #6b7482 !default;
+$o-gray-600: #959dab !default;
+$o-gray-700: #b8bfca !default;
+$o-gray-800: #d6dbe2 !default;
+$o-gray-900: #e9ecf0 !default;
+
+$o-main-color-muted: rgba($o-gray-700, .85) !default;
+$ow-control-border: #7d8694 !default;
+
+$o-view-background-color: #1f242d !default;
+$o-webclient-background-color: #181c23 !default;
+$o-shadow-color: #000000 !default;
+
+// Bootstrap builds overlays and shadows from $black, which is light in this
+// palette: dialog backdrops would wash the page out instead of dimming it.
+$modal-backdrop-bg: #000000 !default;
+$box-shadow: 0 .5rem 1rem rgba(#000000, .35) !default;
+$box-shadow-sm: 0 .125rem .25rem rgba(#000000, .25) !default;
+$box-shadow-lg: 0 1rem 3rem rgba(#000000, .45) !default;
+$box-shadow-inset: inset 0 1px 2px rgba(#000000, .25) !default;
+$kbd-box-shadow: 0 1px 1px rgba(#000000, .4), inset 0 -1px 0 rgba(#000000, .3) !default;
+
+// Odoo darkens links for a light page; lighten them here instead. These and
+// the text-* colors keep 4.5:1 on the view, card and panel backgrounds
+// (WCAG 1.4.3).
+$o-main-link-color: #7bbadc !default;
+
+$o-theme-text-colors: (
+    "primary": #7bbadc,
+    "success": #53b96a,
+    "info": #45b5c6,
+    "warning": #ffac00,
+    "danger": #ea868f,
+) !default;
+
+// Keep text on colored buttons/badges light.
+$color-contrast-light: #ffffff !default;
+$color-contrast-dark: #11151c !default;
+
+// Selected items in search panels and side menus (Odoo derives a light blue).
+// Dark enough for the muted counters on it (4.5:1).
+$o-list-group-active-bg: #1c374b !default;
+$o-list-group-active-color: #f1f3f6 !default;
+
+$o-navbar-entry-color: rgba(#ffffff, .85) !default;
+$o-navbar-entry-color--hover: #ffffff !default;
+$o-navbar-entry-bg--hover: rgba(#ffffff, .08) !default;
+
+$ow-launcher-bg: linear-gradient(160deg, #10141b 0%, #18212c 60%, #221d18 100%) !default;
+$ow-launcher-text: #eef1f5 !default;
+$ow-launcher-icon-bg: rgba(255, 255, 255, .07) !default;
+$ow-launcher-tile-bg-hover: rgba(255, 255, 255, .12) !default;

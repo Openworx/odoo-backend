@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ow_web_responsive.ColorSchemeToggle">
+        <div class="o_ow_scheme_toggle d-none d-sm-flex">
+            <button type="button" class="o_nav_entry border-0 bg-transparent"
+                    t-att-title="title" aria-label="Dark mode"
+                    t-att-aria-pressed="isDark ? 'true' : 'false'"
+                    t-on-click="onClick">
+                <i class="fa fa-fw" t-att-class="isDark ? 'fa-sun-o' : 'fa-moon-o'"/>
+            </button>
+        </div>
+    </t>
+
+</templates>

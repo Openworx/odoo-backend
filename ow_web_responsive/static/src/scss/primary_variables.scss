@@ -1,0 +1,31 @@
+// Brand palette (light). Change these values to restyle the backend.
+// Loaded before web/static/src/scss/primary_variables.scss, so every
+// `!default` below wins over Odoo's own default.
+
+$ow-brand-ink: #1d3557 !default;      // navbar
+$ow-brand-main: #2a6f97 !default;     // buttons, links, accents
+
+$o-brand-odoo: $ow-brand-ink !default;
+$o-brand-primary: $ow-brand-main !default;
+$o-action: $ow-brand-main !default;
+
+$o-navbar-background: $ow-brand-ink !default;
+$o-navbar-border-bottom: 0 !default;
+
+// Muted text at 4.5:1, also on the gray panels; Odoo's .76 gives 4.2:1.
+// #495057 is Odoo's gray-700, which is not defined yet at this point.
+$o-main-color-muted: rgba(#495057, .85) !default;
+
+// Borders of checkboxes, radios and inputs at 3:1 (WCAG 1.4.11).
+$ow-control-border: #80878f !default;
+
+// Unread counters (navbar, Discuss): white text at 4.5:1. Odoo's green gives 3.1:1.
+$ow-counter-bg: #1e7e34 !default;
+$o-navbar-badge-bg: $ow-counter-bg !default;
+$o-navbar-badge-color: #ffffff !default;
+
+// App launcher
+$ow-launcher-bg: linear-gradient(160deg, #eef3f8 0%, #dde8f1 55%, #f6efe3 100%) !default;
+$ow-launcher-text: #14213d !default;
+$ow-launcher-icon-bg: rgba(255, 255, 255, .85) !default;
+$ow-launcher-tile-bg-hover: rgba(255, 255, 255, .9) !default;

@@ -1,0 +1,143 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ow_web_responsive
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: none\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_menu.js:0
+msgid "Appearance"
+msgstr "Görünüm"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+#: code:addons/ow_web_responsive/static/src/navbar/navbar.xml:0
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#. module: ow_web_responsive
+#: model:ir.model.fields,field_description:ow_web_responsive.field_res_users_settings__backend_color_scheme
+msgid "Backend Color Scheme"
+msgstr "Arka uç renk şeması"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_service.js:0
+#: model:ir.model.fields.selection,name:ow_web_responsive.selection__res_users_settings__backend_color_scheme__dark
+msgid "Dark"
+msgstr "Koyu"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_toggle.xml:0
+msgid "Dark mode"
+msgstr "Karanlık mod"
+
+#. module: ow_web_responsive
+#: model:ir.model.fields,field_description:ow_web_responsive.field_ir_http__display_name
+#: model:ir.model.fields,field_description:ow_web_responsive.field_res_users_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_service.js:0
+#: model:ir.model.fields.selection,name:ow_web_responsive.selection__res_users_settings__backend_color_scheme__system
+msgid "Follow system"
+msgstr "Sistemi takip et"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Good afternoon, %s"
+msgstr "İyi günler, %s"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Good evening, %s"
+msgstr "İyi akşamlar, %s"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Good morning, %s"
+msgstr "Günaydın, %s"
+
+#. module: ow_web_responsive
+#: model:ir.model,name:ow_web_responsive.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Yönlendirme"
+
+#. module: ow_web_responsive
+#: model:ir.model.fields,field_description:ow_web_responsive.field_ir_http__id
+#: model:ir.model.fields,field_description:ow_web_responsive.field_res_users_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_service.js:0
+#: model:ir.model.fields.selection,name:ow_web_responsive.selection__res_users_settings__backend_color_scheme__light
+msgid "Light"
+msgstr "Açık"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+msgid "No apps or menus match your search."
+msgstr "Aramanızla eşleşen uygulama veya menü yok."
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Results: %s"
+msgstr "Sonuçlar: %s"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+msgid "Search apps and menus…"
+msgstr "Uygulamalarda ve menülerde ara…"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_toggle.js:0
+msgid "Switch to dark mode"
+msgstr "Koyu moda geç"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_toggle.js:0
+msgid "Switch to light mode"
+msgstr "Açık moda geç"
+
+#. module: ow_web_responsive
+#. odoo-python
+#: code:addons/ow_web_responsive/controllers/main.py:0
+msgid "Unknown color scheme: %s"
+msgstr "Bilinmeyen renk şeması: %s"
+
+#. module: ow_web_responsive
+#: model:ir.model,name:ow_web_responsive.model_res_users_settings
+msgid "User Settings"
+msgstr "Kullanıcı ayarları"

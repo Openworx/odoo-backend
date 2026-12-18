@@ -1,0 +1,143 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ow_web_responsive
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_menu.js:0
+msgid "Appearance"
+msgstr "Apparence"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+#: code:addons/ow_web_responsive/static/src/navbar/navbar.xml:0
+msgid "Apps"
+msgstr "Apps"
+
+#. module: ow_web_responsive
+#: model:ir.model.fields,field_description:ow_web_responsive.field_res_users_settings__backend_color_scheme
+msgid "Backend Color Scheme"
+msgstr "Schéma de couleurs du backend"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+msgid "Close"
+msgstr "Fermer"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_service.js:0
+#: model:ir.model.fields.selection,name:ow_web_responsive.selection__res_users_settings__backend_color_scheme__dark
+msgid "Dark"
+msgstr "Sombre"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_toggle.xml:0
+msgid "Dark mode"
+msgstr "Mode sombre"
+
+#. module: ow_web_responsive
+#: model:ir.model.fields,field_description:ow_web_responsive.field_ir_http__display_name
+#: model:ir.model.fields,field_description:ow_web_responsive.field_res_users_settings__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_service.js:0
+#: model:ir.model.fields.selection,name:ow_web_responsive.selection__res_users_settings__backend_color_scheme__system
+msgid "Follow system"
+msgstr "Suivre le système"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Good afternoon, %s"
+msgstr "Bon après-midi, %s"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Good evening, %s"
+msgstr "Bonsoir, %s"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Good morning, %s"
+msgstr "Bonjour, %s"
+
+#. module: ow_web_responsive
+#: model:ir.model,name:ow_web_responsive.model_ir_http
+msgid "HTTP Routing"
+msgstr "Routage HTTP"
+
+#. module: ow_web_responsive
+#: model:ir.model.fields,field_description:ow_web_responsive.field_ir_http__id
+#: model:ir.model.fields,field_description:ow_web_responsive.field_res_users_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_service.js:0
+#: model:ir.model.fields.selection,name:ow_web_responsive.selection__res_users_settings__backend_color_scheme__light
+msgid "Light"
+msgstr "Clair"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+msgid "No apps or menus match your search."
+msgstr "Aucune application ni aucun menu ne correspond à votre recherche."
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.js:0
+msgid "Results: %s"
+msgstr "Résultats : %s"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/app_launcher/app_launcher.xml:0
+msgid "Search apps and menus…"
+msgstr "Rechercher des applications et des menus…"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_toggle.js:0
+msgid "Switch to dark mode"
+msgstr "Passer en mode sombre"
+
+#. module: ow_web_responsive
+#. odoo-javascript
+#: code:addons/ow_web_responsive/static/src/color_scheme/color_scheme_toggle.js:0
+msgid "Switch to light mode"
+msgstr "Passer en mode clair"
+
+#. module: ow_web_responsive
+#. odoo-python
+#: code:addons/ow_web_responsive/controllers/main.py:0
+msgid "Unknown color scheme: %s"
+msgstr "Schéma de couleurs inconnu : %s"
+
+#. module: ow_web_responsive
+#: model:ir.model,name:ow_web_responsive.model_res_users_settings
+msgid "User Settings"
+msgstr "Paramètres utilisateur"
