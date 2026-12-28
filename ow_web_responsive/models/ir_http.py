@@ -16,7 +16,7 @@ class IrHttp(models.AbstractModel):
 
     def _ow_web_responsive_preference(self):
         """Return the stored preference of the current user: system/light/dark."""
-        user = request.env.user if request else None
+        user = self.env.user
         if not user or user._is_public():
             return "system"
         settings = user.sudo().res_users_settings_ids[:1]
@@ -60,7 +60,9 @@ class IrHttp(models.AbstractModel):
 
     def session_info(self):
         info = super().session_info()
-        if request and request.env.user._is_internal():
+        # self.env, not request.env: /web/session/authenticate calls this with
+        # its own environment, and request.env is None without a database.
+        if request and self.env.user._is_internal():
             active = self.color_scheme()
             info["ow_web_responsive"] = {
                 "color_scheme_preference": self._ow_web_responsive_preference(),

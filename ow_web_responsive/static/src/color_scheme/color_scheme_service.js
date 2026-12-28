@@ -18,7 +18,7 @@ export const LABELS = {
 /**
  * The server picks the light or dark asset bundle (ir.http.color_scheme).
  * When the user follows the OS setting we report it via a cookie and reload
- * once if the page was served with the other bundle.
+ * once, at startup, if the page was served with the other bundle.
  */
 export const colorSchemeService = {
     start() {
@@ -40,20 +40,24 @@ export const colorSchemeService = {
             browser.location.reload();
         };
 
-        const syncWithSystem = () => {
-            if (!media) {
-                return;
-            }
+        const reportSystemScheme = () => {
             const system = media.matches ? "dark" : "light";
             cookie.set(SYSTEM_SCHEME_COOKIE, system);
+            return system;
+        };
+
+        if (media) {
+            const system = reportSystemScheme();
             if (state.preference === "system" && state.active !== system) {
                 reloadOnce(system);
             } else {
                 browser.sessionStorage.removeItem(RELOAD_GUARD_KEY);
             }
-        };
-        syncWithSystem();
-        media?.addEventListener?.("change", syncWithSystem);
+            // The OS can switch at any moment (e.g. at sunset). Only report it:
+            // reloading now would throw away what the user is typing. The next
+            // page load picks up the new scheme.
+            media.addEventListener?.("change", reportSystemScheme);
+        }
 
         return {
             /** Proxy { preference, active }: components reading it re-render on change. */

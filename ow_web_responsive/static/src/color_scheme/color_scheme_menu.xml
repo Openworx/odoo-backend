@@ -5,8 +5,9 @@
             <span t-out="this.title"/>
             <div class="btn-group btn-group-sm" role="radiogroup" t-att-aria-label="this.title">
                 <t t-foreach="this.options" t-as="option" t-key="option.value">
+                    <!-- o-navigable: lets Tab and the arrow keys of the dropdown reach it. -->
                     <button type="button" role="radio"
-                            class="btn"
+                            class="btn o-navigable"
                             t-att-class="option.value === this.scheme.preference ? 'btn-primary' : 'btn-outline-secondary'"
                             t-att-aria-checked="option.value === this.scheme.preference ? 'true' : 'false'"
                             t-att-title="option.label"
