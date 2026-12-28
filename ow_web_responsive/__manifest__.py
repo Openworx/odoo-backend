@@ -3,7 +3,7 @@
 {
     "name": "OW Web Responsive",
     "summary": "App launcher and dark mode for the Odoo Community backend",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Themes/Backend",
     "author": "Openworx.nl",
     "website": "https://openworx.nl",
