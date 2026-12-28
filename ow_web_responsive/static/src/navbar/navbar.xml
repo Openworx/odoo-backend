@@ -6,7 +6,7 @@
         <xpath expr="//div[hasclass('o_navbar_apps_menu')]" position="replace">
             <div t-if="!this.isScopedApp" class="o_navbar_apps_menu d-flex">
                 <button class="o_ow_launcher_toggle border-0 bg-transparent" data-hotkey="h"
-                        title="Apps" aria-label="Apps" t-on-click="this.onLauncherToggle">
+                        title="Apps" aria-label="Apps" data-available-offline="" t-on-click="this.onLauncherToggle">
                     <i class="oi" data-icon="apps"/>
                 </button>
             </div>

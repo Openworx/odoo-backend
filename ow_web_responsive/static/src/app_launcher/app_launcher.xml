@@ -5,7 +5,7 @@
         <div t-if="this.launcher.state.isOpen"
              t-ref="this.rootRef"
              class="o_ow_launcher position-fixed top-0 start-0 w-100 h-100 d-flex flex-column"
-             role="dialog" aria-modal="true" aria-label="Apps"
+             role="dialog" aria-modal="true" aria-label="Apps" tabindex="-1"
              t-on-click="this.onBackdropClick"
              t-on-touchstart="this.onTouchStart"
              t-on-touchmove="this.onTouchMove"
@@ -14,7 +14,7 @@
                 <header class="o_ow_launcher_header d-flex align-items-center gap-3">
                     <h1 class="o_ow_greeting mb-0 flex-grow-1 text-truncate" t-out="this.greeting"/>
                     <button t-if="this.launcher.canClose" class="o_ow_launcher_close btn btn-link fs-3 p-1"
-                            title="Close" aria-label="Close" t-on-click="() => this.launcher.close()">
+                            title="Close" aria-label="Close" data-available-offline="" t-on-click="() => this.launcher.close()">
                         <i class="oi" data-icon="close"/>
                     </button>
                 </header>
@@ -32,12 +32,18 @@
                 <div t-ref="this.gridRef" id="o_ow_launcher_items" role="listbox" aria-label="Apps"
                      class="o_ow_launcher_body flex-grow-1 overflow-auto"
                      t-att-class="this.isSearching ? 'o_ow_results' : 'o_ow_grid'">
+                    <!-- o_app: the class Odoo's own tours look for. -->
                     <t t-foreach="this.items" t-as="item" t-key="item.id">
                         <a t-att-href="this.itemHref(item)" t-att-id="this.itemDomId(item)"
                            role="option" tabindex="-1"
                            t-att-aria-selected="this.isActiveIndex(item_index) ? 'true' : 'false'"
                            class="o_ow_item text-reset text-decoration-none"
-                           t-att-class="{ 'o_ow_active': this.isActiveIndex(item_index) }"
+                           t-att-class="{
+                               'o_app': item.menu === item.app,
+                               'o_ow_active': this.isActiveIndex(item_index),
+                               'o_disabled_offline': !this.isAvailable(item)
+                           }"
+                           t-att-aria-disabled="this.isAvailable(item) ? false : 'true'"
                            t-att-data-menu-xmlid="item.menu.xmlid"
                            t-on-click.prevent="() => this.openItem(item)">
                             <span class="o_ow_icon">
