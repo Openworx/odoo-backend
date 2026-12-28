@@ -1,6 +1,8 @@
 # Copyright 2026 Openworx.nl
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 
+from unittest.mock import patch
+
 from odoo.tests import HttpCase, new_test_user, tagged
 from odoo.tests.common import JsonRpcException
 
@@ -85,3 +87,21 @@ class TestColorScheme(HttpCase):
         self.authenticate(None, None)
         with self.assertRaises(JsonRpcException), self.assertLogs("odoo.http", "WARNING"):
             self._set("dark")
+
+    def test_authenticate_without_database(self):
+        """API clients can log in when the request itself has no database.
+
+        That is the case on a server with several databases and no dbfilter.
+        """
+        self.opener.cookies.pop("session_id")
+        with patch("odoo.http.db_list", return_value=[self.env.cr.dbname, "other"]):
+            info = self.make_jsonrpc_request(
+                "/web/session/authenticate",
+                {
+                    "db": self.env.cr.dbname,
+                    "login": "ow_scheme_user",
+                    "password": "ow_scheme_user",
+                },
+            )
+        self.assertEqual(info["uid"], self.user.id)
+        self.assertEqual(info["ow_web_responsive"]["color_scheme_preference"], "system")

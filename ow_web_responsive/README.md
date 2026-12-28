@@ -11,7 +11,8 @@ A backend theme written from scratch on top of Odoo Community's `web` module.
   and dark in one click.
 - **Dark mode**: user menu → *Appearance* offers *Follow system*, *Light*
   and *Dark*. The choice is stored per user (`res.users.settings`);
-  "Follow system" reads the OS setting from the browser.
+  "Follow system" reads the OS setting from the browser. When the OS switches
+  while Odoo is open, the new colors appear on the next page load.
 - **Branding**: change the colors in `static/src/scss/primary_variables.scss`
   (light) and `static/src/scss/dark_variables.scss` (dark).
 
