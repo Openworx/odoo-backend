@@ -3,6 +3,7 @@
     background: $ow-launcher-bg;
     color: $ow-launcher-text;
     animation: o_ow_fade_in .14s ease-out;
+    outline: 0; // holds the focus itself on touch devices
 
     // Focus indicators at 3:1 or more against their surroundings (WCAG 1.4.11).
     --ow-focus-ring: 0 0 0 2px #{$o-brand-primary};

@@ -1,13 +1,18 @@
 import { Component, onPatched, useEffect, useExternalListener, useRef, useState } from "@odoo/owl";
+import { hasTouch, isMobileOS } from "@web/core/browser/feature_detection";
 import { useHotkey } from "@web/core/hotkeys/hotkey_hook";
+import { localization } from "@web/core/l10n/localization";
 import { _t } from "@web/core/l10n/translation";
+import { normalize } from "@web/core/l10n/utils";
 import { useActiveElement } from "@web/core/ui/ui_service";
 import { user } from "@web/core/user";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { fuzzyLookup } from "@web/core/utils/search";
 
 const MAX_RESULTS = 30;
 const SWIPE_CLOSE_DISTANCE = 90; // px
+
+const isOnButton = (target) => Boolean(target?.closest?.("button"));
 
 /**
  * Build a flat list of every menu entry that opens an action, with the
@@ -39,7 +44,7 @@ export class AppLauncher extends Component {
         this.launcher = useService("app_launcher");
         this.ui = useService("ui");
         this.launcherState = useState(this.launcher.state);
-        this.state = useState({ query: "", activeIndex: 0, keyboardNav: false });
+        this.state = useState({ query: "", activeIndex: 0, keyboardNav: false, menusVersion: 0 });
         this.inputRef = useRef("search");
         this.gridRef = useRef("grid");
         this.rootRef = useRef("root");
@@ -48,12 +53,15 @@ export class AppLauncher extends Component {
 
         // Make the launcher the UI's active element while it is open: Tab
         // stays inside it and hotkeys of the page behind it are inactive.
-        // Must run before the effect below, which moves focus to the search.
+        // Must run before the effect below, which then moves the focus. Like
+        // Odoo's useAutofocus, not to the search on touch devices: that opens
+        // the virtual keyboard on top of the apps.
         useActiveElement("root");
         useEffect(
             (isOpen) => {
                 if (isOpen) {
-                    this.inputRef.el?.focus();
+                    const target = hasTouch() || isMobileOS() ? this.rootRef : this.inputRef;
+                    target.el?.focus();
                 } else {
                     // Reset on close, so keys typed right after opening survive.
                     this.state.query = "";
@@ -86,11 +94,22 @@ export class AppLauncher extends Component {
         // Left/right only move through the grid; in the result list they
         // move the caret in the search field.
         const inGrid = { ...whenOpen, isAvailable: () => this.isActive && !this.isSearching };
-        useHotkey("arrowright", () => this.move(1), inGrid);
-        useHotkey("arrowleft", () => this.move(-1), inGrid);
+        // In right-to-left languages the grid runs from right to left.
+        const toTheRight = () => (localization.direction === "rtl" ? -1 : 1);
+        useHotkey("arrowright", () => this.move(toTheRight()), inGrid);
+        useHotkey("arrowleft", () => this.move(-toTheRight()), inGrid);
         useHotkey("arrowdown", () => this.move(this.columns), whenOpen);
         useHotkey("arrowup", () => this.move(-this.columns), whenOpen);
-        useHotkey("enter", () => this.openActive(), { ...whenOpen, allowRepeat: false });
+        // On a focused button (Close), Enter belongs to that button.
+        useHotkey("enter", () => this.openActive(), {
+            ...whenOpen,
+            allowRepeat: false,
+            isAvailable: (target) => this.isActive && !isOnButton(target),
+        });
+
+        // Odoo starts with the menus stored in the browser and replaces them
+        // when the server's answer differs.
+        useBus(this.env.bus, "MENUS:APP-CHANGED", () => this.onMenusChanged());
     }
 
     get isActive() {
@@ -119,12 +138,14 @@ export class AppLauncher extends Component {
 
     /**
      * Items currently on screen: all apps, or the search results. Cached per
-     * query (the getter is read several times per render) and dropped on close.
+     * query (the getter is read several times per render) and dropped on close
+     * and when the menus change.
      */
     get items() {
         const query = this.state.query.trim();
-        if (!this.cache) {
-            this.cache = { query: null, items: [], menuEntries: null };
+        const menusVersion = this.state.menusVersion;
+        if (this.cache?.menusVersion !== menusVersion) {
+            this.cache = { menusVersion, query: null, items: [], menuEntries: null };
         }
         if (this.cache.query !== query) {
             this.cache.query = query;
@@ -133,13 +154,20 @@ export class AppLauncher extends Component {
         return this.cache.items;
     }
 
+    onMenusChanged() {
+        this.state.menusVersion++;
+        const last = Math.max(0, this.items.length - 1);
+        this.state.activeIndex = Math.min(this.state.activeIndex, last);
+    }
+
     computeItems(query) {
         const appItem = (app) => ({ id: app.id, menu: app, app, label: app.name });
         if (!query) {
             return this.apps.map(appItem);
         }
+        const normalizedQuery = normalize(query);
         const appHits = this.apps
-            .filter((app) => app.name.toLowerCase().includes(query.toLowerCase()))
+            .filter((app) => normalize(app.name).includes(normalizedQuery))
             .map(appItem);
         this.cache.menuEntries ??= collectMenuEntries(this.menuService);
         const menuHits = fuzzyLookup(query, this.cache.menuEntries, (e) => e.label);
@@ -194,9 +222,10 @@ export class AppLauncher extends Component {
         if (!count) {
             return;
         }
-        if (!this.state.keyboardNav) {
+        const wasShown = this.showActive;
+        this.state.keyboardNav = true;
+        if (!wasShown) {
             // First arrow press only reveals the highlight on the first item.
-            this.state.keyboardNav = true;
             return;
         }
         const next = this.state.activeIndex + delta;
@@ -224,7 +253,7 @@ export class AppLauncher extends Component {
             return;
         }
         const printable = ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey;
-        if (!printable) {
+        if (!printable || (ev.key === " " && isOnButton(ev.target))) {
             return;
         }
         // Take the key ourselves: works even before the field is rendered,
@@ -251,8 +280,8 @@ export class AppLauncher extends Component {
         }
     }
 
+    /** The launcher closes by itself once the action is loaded (see the service). */
     async openItem(item) {
-        this.launcher.forceClose();
         await this.menuService.selectMenu(item.menu);
     }
 
